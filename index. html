@@ -1,0 +1,424 @@
+\[8/19, 11:00 PM] AI 02: font-size: 1.2rem;
+margin-top: 0;
+margin-bottom: 2rem;
+}
+/\* Home hero \*/
+\#home-hero {
+background: url(' <https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80>') no-repeat center/cover;
+height: 350px;
+border-radius: 12px;
+box-shadow: 0 0 20px rgba(241, 196, 15, 0.7);
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 0 2rem;
+color: #f1c40f;
+text-shadow: 1px 1px 6px #000;
+}
+\#home-hero h2 {
+font-size: 3rem;
+margin: 0;
+}
+\#home-hero p {
+font-size: 1.3rem;
+margin-top: 0.5rem;
+font-weight: 600;
+}
+/\* Products \*/
+\#products-list {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+gap: 1.8rem;
+}
+.product-card {
+background: #222;
+border-radius: 10px;
+padding: 1rem;
+box-shadow: 0 0 10px #f1c40f88;
+display: flex;
+flex-direction: column;
+transition: transform 0.3s ease;
+}
+.product-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 0 20px #f1c40fbb;
+}
+.product-card img {
+width: 100%;
+height: 200px;
+object-fit: contain;
+border-radius: 8px;
+margin-bottom: 0.8rem;
+background: #111;
+}
+.product-card h3 {
+margin: 0 0 0.3rem 0;
+}
+\[8/19, 11:00 PM] AI 02: Here’s a start — the full website code with:
+\- Home, Products, Order pages
+\- Black & Gold luxury theme
+\- Smooth animations
+\- Admin-only Add Product button with password prompt
+\- Add/remove products saved in LocalStorage
+\- WhatsApp order button
+\---
+*index.html* (main page + navigation):
+\`\`\`html
+\<!DOCTYPE html>
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8" />
+\<meta name="viewport" content="width=device-width, initial-scale=1" />
+\<title>Kaya Designs\</title>
+\<style>
+/\* Base styles \*/
+body {
+margin: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: #121212;
+color: #f1c40f; /\* Gold \*/
+}
+nav {
+background: #000;
+padding: 1rem 2rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+nav h1 {
+font-weight: 900;
+letter-spacing: 2px;
+cursor: default;
+font-size: 1.8rem;
+}
+nav a {
+color: #f1c40f;
+margin-left: 1.5rem;
+text-decoration: none;
+font-weight: 600;
+transition: color 0.3s;
+}
+nav a:hover {
+color: #fff;
+}
+main {
+max-width: 960px;
+margin: 2rem auto;
+padding: 0 1rem;
+}
+h2 {
+font-weight: 800;
+letter-spacing: 1.5px;
+font-size: 2rem;
+margin-bottom: 0.5rem;
+}
+p.motto {
+font-style: italic;
+\[8/19, 11:00 PM] AI 02: .product-card p {
+flex-grow: 1;
+font-size: 0.9rem;
+color: #ddd;
+}
+.product-price {
+font-weight: 700;
+color: #f1c40f;
+margin-top: 0.5rem;
+font-size: 1.1rem;
+}
+.remove-btn {
+margin-top: 0.7rem;
+padding: 0.4rem 0.7rem;
+background: #c0392b;
+border: none;
+border-radius: 6px;
+color: #fff;
+cursor: pointer;
+font-weight: 600;
+align-self: flex-start;
+transition: background-color 0.3s;
+}
+.remove-btn:hover {
+background: #e74c3c;
+}
+/\* Add product button & form \*/
+\#add-product-btn {
+background: #f1c40f;
+border: none;
+padding: 0.8rem 1.2rem;
+font-weight: 700;
+color: #000;
+border-radius: 10px;
+cursor: pointer;
+margin-bottom: 2rem;
+display: none;
+transition: background-color 0.3s;
+}
+\#add-product-btn:hover {
+background: #d4ac0d;
+}
+\#add-product-form {
+background: #222;
+padding: 1rem;
+border-radius: 12px;
+box-shadow: 0 0 15px #f1c40faa;
+max-width: 400px;
+margin-bottom: 2rem;
+display: none;
+flex-direction: column;
+}
+\#add-product-form label {
+color: #f1c40f;
+margin-bottom: 0.3rem;
+font-weight: 600;
+}
+\#add-product-form input,
+\#add-product-form textarea {
+padding: 0.5rem;
+margin-bottom: 1rem;
+\[8/19, 11:00 PM] AI 02: border-radius: 8px;
+border: none;
+font-size: 1rem;
+}
+\#add-product-form input\[type="file"] {
+color: #fff;
+}
+\#add-product-form button {
+background: #f1c40f;
+border: none;
+padding: 0.7rem;
+font-weight: 700;
+border-radius: 10px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+\#add-product-form button:hover {
+background: #d4ac0d;
+}
+/\* Password prompt \*/
+\#admin-login {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.85);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 999;
+}
+\#admin-login form {
+background: #222;
+padding: 2rem;
+border-radius: 12px;
+box-shadow: 0 0 20px #f1c40fcc;
+}
+\#admin-login input\[type="password"] {
+padding: 0.7rem;
+font-size: 1.2rem;
+border-radius: 10px;
+border: none;
+margin-right: 1rem;
+}
+\#admin-login button {
+padding: 0.7rem 1.5rem;
+background: #f1c40f;
+border: none;
+border-radius: 10px;
+font-weight: 700;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+\#admin-login button:hover {
+background: #d4ac0d;
+}
+/\* Order page style \*/
+\#order-section {
+text-align: center;
+margin-top: 4rem;
+}
+\#order-section a {
+background: #f1c40f;
+\[8/19, 11:00 PM] AI 02: color: #000;
+font-weight: 700;
+padding: 1rem 2rem;
+border-radius: 20px;
+text-decoration: none;
+font-size: 1.4rem;
+transition: background-color 0.3s;
+}
+\#order-section a:hover {
+background: #d4ac0d;
+}
+/\* Responsive \*/
+@media(max-width:600px) {
+\#home-hero h2 {
+font-size: 2rem;
+}
+\#home-hero p {
+font-size: 1rem;
+}
+}
+\</style>
+\</head>
+\<body>
+\<nav>
+\<h1>Kaya Designs\</h1>
+\<div>
+\<a href="#home" onclick="showPage('home')">Home\</a>
+\<a href="#products" onclick="showPage('products')">Products\</a>
+\<a href="#order" onclick="showPage('order')">Order\</a>
+\</div>
+\</nav>
+\<main>
+\<!-- Home page -->
+\<section id="home" class="page">
+\<div id="home-hero">
+\<h2>Kaya Designs\</h2>
+\<p class="motto">Luxury isn't loud... It's felt.\</p>
+\</div>
+\<p style="margin-top: 2rem; font-size: 1.1rem;">
+Welcome to Kaya Designs — exquisite beadwork inspired by timeless African luxury.
+\</p>
+\</section>
+\<!-- Products page -->
+\<section id="products" class="page" style="display:none;">
+\<button id="add-product-btn" onclick="toggleAddProductForm()">+ Add Product\</button>
+\<form id="add-product-form" onsubmit="addProduct(event)">
+\<label for="product-name">Product Name\</label>
+\[8/19, 11:00 PM] AI 02: \<input type="text" id="product-name" required />
+\<label for="product-desc">Description\</label>
+\<textarea id="product-desc" rows="3" required>\</textarea>
+\<label for="product-price">Price (EUR)\</label>
+\<input type="number" id="product-price" required min="0" step="any" />
+\<label for="product-image">Image\</label>
+\<input type="file" id="product-image" accept="image/\*" required />
+\<button type="submit">Add Product\</button>
+\</form>
+\<div id="products-list">\</div>
+\</section>
+\<!-- Order page -->
+\<section id="order" class="page" style="display:none;">
+\<h2>Place Your Order\</h2>
+\<p>Tap the button below to order via WhatsApp.\</p>
+\<div id="order-section">
+\<a href=" <https://wa.me/YOURNUMBERHERE?text=Hi%20Kaya%20Designs%2C%20I%27d%20like%20to%20order%20some%20beaded%20products>." target="\_blank" rel="noopener">Order on WhatsApp\</a>
+\</div>
+\</section>
+\</main>
+\<!-- Admin Login -->
+\<div id="admin-login">
+\<form onsubmit="return adminLogin(event)">
+\<input type="password" id="admin-password" placeholder="Enter admin password" required />
+\<button type="submit">Login\</button>
+\</form>
+\</div>
+\<script>
+// Simple page navigation
+function showPage(pageId) {
+\[8/19, 11:00 PM] AI 02: document.querySelectorAll('.page').forEach(p => {
+[p.style](http://p.style).display = [p.id](http://p.id) === pageId ? 'block' : 'none';
+});
+}
+// Show home by default
+showPage('home');
+// Admin password to show Add Product button
+const ADMIN\_PASSWORD = 'kaya2025'; // change this password as you like
+let isAdmin = false;
+function adminLogin(event) {
+event.preventDefault();
+const pass = document.getElementById('admin-password').value;
+if (pass === ADMIN\_PASSWORD) {
+isAdmin = true;
+document.getElementById('admin-login').style.display = 'none';
+document.getElementById('add-product-btn').style.display = 'inline-block';
+loadProducts();
+} else {
+alert('Wrong password!');
+}
+return false;
+}
+// Toggle Add Product form
+function toggleAddProductForm() {
+const form = document.getElementById('add-product-form');
+[form.style](http://form.style).display = [form.style](http://form.style).display === 'flex' ? 'none' : 'flex';
+}
+// Products data in LocalStorage key
+const STORAGE\_KEY = 'kaya\_products';
+// Load products from LocalStorage
+function loadProducts() {
+const productsList = document.getElementById('products-list');
+productsList.innerHTML = '';
+const products = JSON.parse(localStorage.getItem(STORAGE\_KEY)) || \[];
+\[8/19, 11:00 PM] AI 02: - On Products page, enter admin password `kaya2025` (you can change it in the code)
+\- After login, the *Add Product* button appears
+\- Click it to add new products with images and prices
+\- Added products will show and can be removed too
+\- Order page has a WhatsApp link (replace `YOURNUMBERHERE` with your number)
+\---
+Want me to help you prepare this for hosting on Netlify or anywhere else?
+\[8/19, 11:00 PM] AI 02: products.forEach((prod, idx) => {
+const card = document.createElement('div');
+card.className = 'product-card';
+const img = document.createElement('img');
+img.src = prod.image;
+card.appendChild(img);
+const title = document.createElement('h3');
+title.textContent = [prod.name](http://prod.name);
+card.appendChild(title);
+const desc = document.createElement('p');
+desc.textContent = prod.description;
+card.appendChild(desc);
+const price = document.createElement('div');
+price.className = 'product-price';
+price.textContent = `€${prod.price}`;
+card.appendChild(price);
+if (isAdmin) {
+const removeBtn = document.createElement('button');
+removeBtn.textContent = 'Remove';
+removeBtn.className = 'remove-btn';
+removeBtn.onclick = () => removeProduct(idx);
+card.appendChild(removeBtn);
+}
+productsList.appendChild(card);
+});
+}
+// Add product handler
+function addProduct(event) {
+event.preventDefault();
+const name = document.getElementById('product-name').value.trim();
+const desc = document.getElementById('product-desc').value.trim();
+const price = parseFloat(document.getElementById('product-price').value);
+\[8/19, 11:00 PM] AI 02: const imageInput = document.getElementById('product-image');
+if (!imageInput.files || !imageInput.files\[0]) {
+alert('Please select an image.');
+return;
+}
+const reader = new FileReader();
+reader.onload = function(e) {
+const imageBase64 = [e.target](http://e.target).result;
+const products = JSON.parse(localStorage.getItem(STORAGE\_KEY)) || \[];
+products.push({ name, description: desc, price: price.toFixed(2), image: imageBase64 });
+localStorage.setItem(STORAGE\_KEY, JSON.stringify(products));
+// Reset form & hide it
+document.getElementById('add-product-form').reset();
+toggleAddProductForm();
+loadProducts();
+};
+reader.readAsDataURL(imageInput.files\[0]);
+}
+// Remove product
+function removeProduct(index) {
+const products = JSON.parse(localStorage.getItem(STORAGE\_KEY)) || \[];
+products.splice(index, 1);
+localStorage.setItem(STORAGE\_KEY, JSON.stringify(products));
+loadProducts();
+}
+// Load products if already admin
+if (isAdmin) loadProducts();
+\</script>
+\</body>
+\</html>
+\`\`\`
+\---
+How to use:
+\- Open the file in a browser
+\- You’ll see the Home page first
+\- Click “Products” in the menu to see products (empty at first)
